@@ -27,10 +27,10 @@ class MainActivity : ComponentActivity() {
 
 fun carregarPerguntas(context: Context): List<Pergunta> {
     val json = context.assets.open("perguntas.json").bufferedReader().use { it.readText() }
-    val arr = JSONArray(json)
+    val array = JSONArray(json)
     val lista = mutableListOf<Pergunta>()
-    for (i in 0 until arr.length()) {
-        val obj = arr.getJSONObject(i)
+    for (i in 0 until array.length()) {
+        val obj = array.getJSONObject(i)
         val opcoes = obj.getJSONArray("opcoes")
         val listaOpcoes = List(opcoes.length()) { j -> opcoes.getString(j) }
         lista.add(
@@ -49,8 +49,8 @@ fun carregarPerguntas(context: Context): List<Pergunta> {
 fun QuizApp(context: Context = LocalContext.current) {
     var perguntas by remember { mutableStateOf<List<Pergunta>>(emptyList()) } // inicia vazio
     var tela by remember { mutableStateOf("inicio") }
-    var index by remember { mutableStateOf(0) }
-    var pontos by remember { mutableStateOf(0) }
+    var index by remember { mutableIntStateOf(0) } // primeira pergunta (0, 1, 2, 3, 4)
+    var pontos by remember { mutableIntStateOf(0) } // 0 pontos
 
     Column(
         modifier = Modifier
@@ -66,19 +66,19 @@ fun QuizApp(context: Context = LocalContext.current) {
                     perguntas = carregarPerguntas(context).shuffled().take(5) // embaralha aqui
                     index = 0
                     pontos = 0
-                    tela = "quiz"
+                    tela = "quiz" // quando clicar no botão muda para tela quiz
                 }) {
                     Text("Iniciar")
                 }
             }
 
             "quiz" -> {
-                if (index < perguntas.size) {
+                if (index < perguntas.size) { // continua as perguntas até n = 5
                     val p = perguntas[index]
                     val imageId =
                         context.resources.getIdentifier(p.imagem, "drawable", context.packageName)
 
-                    if (imageId != 0) {
+                    if (imageId != 0) { // tamanho padrão quando tem imagem
                         Image(
                             painter = painterResource(id = imageId),
                             contentDescription = null,
@@ -90,12 +90,12 @@ fun QuizApp(context: Context = LocalContext.current) {
                     }
 
                     Text(p.texto, fontSize = 20.sp, modifier = Modifier.padding(16.dp))
-                    p.opcoes.forEachIndexed { i, opcao ->
+                    p.opcoes.forEachIndexed { i, opcao -> // cria um botao para cada opção
                         Button(
                             onClick = {
                                 if (i == p.respostaCorreta) pontos++
                                 index++
-                                if (index >= perguntas.size) tela = "resultado"
+                                if (index >= perguntas.size) tela = "resultado" // avança até a ultima pergunta depois muda para tela final
                             },
                             modifier = Modifier
                                 .fillMaxWidth()
@@ -114,7 +114,7 @@ fun QuizApp(context: Context = LocalContext.current) {
                 }
                 Text("Você acertou $pontos de ${perguntas.size}", fontSize = 22.sp)
                 Text(msg, fontSize = 26.sp, modifier = Modifier.padding(20.dp))
-                Button(onClick = { tela = "inicio" }) {
+                Button(onClick = { tela = "inicio" }) { // volta para tela início
                     Text("Jogar novamente")
                 }
             }
