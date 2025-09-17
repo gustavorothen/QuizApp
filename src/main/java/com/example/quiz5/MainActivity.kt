@@ -114,7 +114,7 @@ fun QuizApp(context: Context = LocalContext.current) {
                 }
                 Text("Você acertou $pontos de ${perguntas.size}", fontSize = 22.sp)
                 Text(msg, fontSize = 26.sp, modifier = Modifier.padding(20.dp))
-                Button(onClick = { tela = "inicio" }) { // volta para tela início
+                Button(onClick = { tela = "inicio" }) { // volta para tela inicial
                     Text("Jogar novamente")
                 }
             }
