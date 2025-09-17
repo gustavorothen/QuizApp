@@ -25,7 +25,6 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-// Carrega perguntas do JSON (sem bibliotecas extras)
 fun carregarPerguntas(context: Context): List<Pergunta> {
     val json = context.assets.open("perguntas.json").bufferedReader().use { it.readText() }
     val arr = JSONArray(json)
