@@ -1,0 +1,62 @@
+[
+  {
+    "texto": "Capital da França?",
+    "opcoes": ["Londres", "Paris", "Roma", "Berlim", "Brasil"],
+    "respostaCorreta": 1,
+    "imagem": "franca"
+  },
+  {
+    "texto": "País conhecido como 'Sol Nascente'?",
+    "opcoes": ["China", "Japão", "Coreia do Sul", "Tailândia", "Brasil"],
+    "respostaCorreta": 1,
+    "imagem": "japao"
+  },
+  {
+    "texto": "Maior país em área?",
+    "opcoes": ["Rússia", "Canadá", "Brasil", "China", "Brasil"],
+    "respostaCorreta": 0,
+    "imagem": "russia"
+  },
+  {
+    "texto": "País mais populoso?",
+    "opcoes": ["Índia", "China", "EUA", "Indonésia", "Brasil"],
+    "respostaCorreta": 1,
+    "imagem": "china"
+  },
+  {
+    "texto": "Cidade Sydney pertence a qual país?",
+    "opcoes": ["África do Sul", "Austrália", "Nova Zelândia", "Canadá", "Brasil"],
+    "respostaCorreta": 1,
+    "imagem": "australia"
+  },
+  {
+    "texto": "Qual país tem formato parecido com uma bota?",
+    "opcoes": ["Portugal", "Espanha", "Itália", "Grécia", "Brasil"],
+    "respostaCorreta": 2,
+    "imagem": "italia"
+  },
+  {
+    "texto": "Qual país é famoso pelas pirâmides?",
+    "opcoes": ["México", "Egito", "Peru", "Índia", "Brasil"],
+    "respostaCorreta": 1,
+    "imagem": "egito"
+  },
+  {
+    "texto": "Onde fica a cidade de Machu Picchu?",
+    "opcoes": ["Chile", "Bolívia", "Peru", "Colômbia", "Brasil"],
+    "respostaCorreta": 2,
+    "imagem": "peru"
+  },
+  {
+    "texto": "Qual é o menor país do mundo?",
+    "opcoes": ["Mônaco", "San Marino", "Vaticano", "Liechtenstein", "Brasil"],
+    "respostaCorreta": 2,
+    "imagem": "vaticano"
+  },
+  {
+    "texto": "Qual país tem o deserto do Saara?",
+    "opcoes": ["Coreia do Sul", "Argélia", "África do Sul", "Camarões", "Etiópia"],
+    "respostaCorreta": 1,
+    "imagem": "argelia"
+  }
+]
